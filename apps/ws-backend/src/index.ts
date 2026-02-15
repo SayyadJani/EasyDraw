@@ -10,6 +10,7 @@ wss.on("connection",(socket,request)=>{
         return;
     }
     const params = new URLSearchParams(url.split('?')[1]);
+    console.log(params);
     const token = params.get('token') ||"";
     
     const decode = jwt.verify(token,JWT_SECRET);
